@@ -4,6 +4,9 @@ A standalone library providing `Blur.BlurEffect` with corner radius support for 
 just copy of [ShellBlurEffect](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/src/shell-blur-effect.c) with
 corner mask and different gir namespace (`Blur`).
 
+[![CI](https://github.com/brgjr10/gnome-rounded-blur/actions/workflows/ci.yml/badge.svg)](https://github.com/brgjr10/gnome-rounded-blur/actions/workflows/ci.yml)
+[![Release](https://github.com/brgjr10/gnome-rounded-blur/actions/workflows/ci.yml/badge.svg?event=release)](https://github.com/brgjr10/gnome-rounded-blur/releases)
+
 ## Build & install 
 
 ### From source
@@ -42,4 +45,18 @@ const MyBlurEffect = GObject.registerClass({
         });
     }
 });
+```
+
+## CI/CD Pipeline
+
+This project uses GitHub Actions for continuous integration and deployment:
+
+- **Lint**: Runs clang-tidy and cppcheck on every push and PR
+- **Build**: Compiles the project with Meson and runs tests
+- **Release**: Automatically creates releases with artifacts when a version tag is pushed (e.g., `v1.0.0`)
+
+To create a release:
+```bash
+git tag v1.0.0
+git push origin v1.0.0
 ```
